@@ -2,7 +2,7 @@
 set $mod Mod4
 
 # Font for i3 and i3bar
-font pango:JetBrainsMono Nerd Mono 8
+font pango:VictorMono Nerd Font 8
 
 # Autostart applications
 #exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
@@ -17,9 +17,13 @@ exec_always --no-startup-id bash -c "sleep 0.5 && picom --config ~/.config/picom
 exec --no-startup-id xset s off
 exec --no-startup-id xset -dpms
 exec --no-startup-id xset s noblank
-exec feh --bg-scale ~/Downloads/kai-mason-Lhm-cVz9RzM-unsplash.jpg
+#exec --no-startup-id feh --bg-scale ../../wallpaper/shincahn.png
+exec --no-startup-id feh --bg-fill ~/Pictures/WallPapers/JMpLIY3-mandelbrot-wallpaper.png
 exec --no-startup-id gnome-keyring-daemon --start --components=secrets
 exec --no-startup-id udiskie --tray
+exec --no-startup-id /usr/bin/cliptit
+exec --no-startup-id /usr/bin/ulauncher
+exec --no-startup-id /usr/bin/flameshot
 
 # Volume controls with i3status refresh
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -28,7 +32,6 @@ bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 bindsym $mod+Shift+f exec --no-startup-id "i3-msg workspace 10; thunar
-bindsym $mod+Shift+d exec ~/Documents/-dotfiles/.config/scripts/ws12.sh
 bindsym $mod+b exec --no-startup-id "i3-msg workspace 6; /opt/brave.com/brave/brave
 bindsym $mod+m exec --no-startup-id "i3-msg workspace 10; /opt/brave.com/brave/brave-browser --profile-directory=Default --app-id=blgdilankhbcpipclgpdndahbehalgkh
 bindsym $mod+t exec --no-startup-id sh -c 'FILE=~/Pictures/Screenshots/$(date +%Y-%m-%d-%H%M%S).png && maim "$FILE" && xclip -selection clipboard -t image/png -i "$FILE"'
@@ -198,7 +201,8 @@ set $wall2              #FF00FF
 bar {
     status_command i3blocks
     workspace_buttons yes
-    font pango:JetBrainsMono Nerd Font Bold 12
+    font pango:Michroma Bold 9
+    #font pango:Electrolize Bold 12
 
     position top
     mode dock

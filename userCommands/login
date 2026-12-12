@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+
+set -e
+email="$1"
+if [ -z "$email" ]; then
+  echo "Usage: login <email>"
+  exit 1
+fi
+
+read -s -p "Password: " password
+echo
+
+LOCAL_URL="http://localhost:8080"
+PROD_URL="https://www.adflipr.com"
+API_PATH="/api/v1/users/login"
+
+json_payload=$(printf \
+  '{"email":"%s","password":"%s","queryParams":{}}' \
+  "$email" "$password")
+
+login_request() {
+  local base_url="$1"
+  curl -sS "${base_url}${API_PATH}" \
+    -H "Content-Type: application/json" \
+    -H "Origin: https://www.adflipr.com" \
+    -H "Referer: https://www.adflipr.com/app/login" \
+    --data-raw "$json_payload"
+}
+
+check_status() {
+  local url="$1"
+
+  curl -o /dev/null -s -w "%{http_code}" "$url"
+}
+# -----------------------------
+# LOCAL
+# -----------------------------
+if lsof -i:8080 >/dev/null 2>&1; then
+  echo "Using LOCAL server..."
+  login_request "$LOCAL_URL" | jq
+  echo
+  exit 0
+fi
+# -----------------------------
+# PROD
+# -----------------------------
+prod_status=$(check_status "${PROD_URL}/app/login")
+echo "Prod status : $prod_status"
+
+if [ "$prod_status" = "200" ]; then
+  echo "Using PROD server..."
+  login_request "$PROD_URL" | jq
+  echo
+  exit 0
+fi
+echo "No available server found."
+exit 1

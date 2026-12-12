@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+BASE_URL="${ADFIPR_URL:-http://localhost:8080}"
+EMAIL="${ADFIPR_EMAIL:-batman@dc.com}"
+PASSWORD="${ADFIPR_PASSWORD:-123456}"
+API_PATH="/api/v1/users/login"
+VERBOSE=0
+
+usage() {
+  echo "Usage: cron-login [-v]"
+  echo "  Logs in to ${BASE_URL} and prints loginToken (stdout only)."
+  echo "  Override credentials with ADFIPR_EMAIL / ADFIPR_PASSWORD."
+  exit 1
+}
+
+while getopts ":vh" opt; do
+  case "$opt" in
+  v) VERBOSE=1 ;;
+  h) usage ;;
+  *) usage ;;
+  esac
+done
+
+json_payload=$(jq -n \
+  --arg email "$EMAIL" \
+  --arg password "$PASSWORD" \
+  '{email: $email, password: $password, queryParams: {}}')
+
+response="$(curl -sS "${BASE_URL}${API_PATH}" \
+  -H "Content-Type: application/json" \
+  -H "Origin: https://www.adflipr.com" \
+  -H "Referer: https://www.adflipr.com/app/login" \
+  --data-raw "$json_payload")"
+
+if [ "$VERBOSE" -eq 1 ]; then
+  echo "$response" | jq .
+  exit 0
+fi
+
+token="$(echo "$response" | jq -er '.loginToken // empty')"
+if [ -z "$token" ]; then
+  echo "cron-login: login failed — no loginToken in response" >&2
+  echo "$response" | jq . >&2 2>/dev/null || echo "$response" >&2
+  exit 1
+fi
+
+printf '%s\n' "$token"
