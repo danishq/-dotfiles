@@ -28,7 +28,7 @@ source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # ───────────── Prompt ──────────────
-eval "$(oh-my-posh init zsh --config ~/Documents/-dotfiles/oh-my-posh/oh-my-posh-theme/night-owl.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/Documents/-dotfiles/oh-my-posh/oh-my-posh-theme/negligible_updated.omp.json)"
 
 # ───────────── Navigation ──────────
 eval "$(zoxide init zsh)"
@@ -37,27 +37,76 @@ setopt AUTO_CD
 setopt AUTO_PUSHD
 setopt PUSHD_IGNORE_DUPS
 
+
 # ───────────── Vim Mode ────────────
 bindkey -v
 
-# show mode indicator (INSERT / NORMAL)
+# Cursor colors
+ZSH_CURSOR_RED='\e]12;#ef4444\a'
+ZSH_CURSOR_BLUE='\e]12;#3b82f6\a'
+
+# Change cursor according to Vim mode
 function zle-keymap-select {
   if [[ $KEYMAP == vicmd ]]; then
     RPS1="-N-"
+    printf '\e[4 q'
+    printf '%b' "$ZSH_CURSOR_RED"
   else
     RPS1="-I-"
+    printf '\e[4 q'
+    printf '%b' "$ZSH_CURSOR_BLUE"
   fi
+
   zle reset-prompt
 }
 zle -N zle-keymap-select
 
+# Initialize Insert mode
 function zle-line-init {
   zle-keymap-select
 }
 zle -N zle-line-init
 
-# faster escape
+# Reset cursor before external commands
+function preexec {
+  printf '\e[2 q'
+  printf '%b' "$ZSH_CURSOR_BLUE"
+}
+
+# Restore Insert cursor when prompt returns
+function precmd {
+  printf '\e[2 q'
+  printf '%b' "$ZSH_CURSOR_BLUE"
+}
+
+# Faster Escape
 bindkey -M viins 'jk' vi-cmd-mode
+
+
+
+
+
+# ───────────── Vim Mode ────────────
+#bindkey -v
+#
+## show mode indicator (INSERT / NORMAL)
+#function zle-keymap-select {
+#  if [[ $KEYMAP == vicmd ]]; then
+#    RPS1="-N-"
+#  else
+#    RPS1="-I-"
+#  fi
+#  zle reset-prompt
+#}
+#zle -N zle-keymap-select
+#
+#function zle-line-init {
+#  zle-keymap-select
+#}
+#zle -N zle-line-init
+#
+## faster escape
+#bindkey -M viins 'jk' vi-cmd-mode
 
 # ───────────── History search ──────
 bindkey '^[[A' history-search-backward

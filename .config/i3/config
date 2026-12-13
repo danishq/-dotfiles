@@ -18,9 +18,13 @@ exec --no-startup-id xset s off
 exec --no-startup-id xset -dpms
 exec --no-startup-id xset s noblank
 exec --no-startup-id /usr/bin/clipit
+exec --no-startup-id /usr/bin/flameshot
+exec --no-startup-id /usr/bin/ulauncher
+exec --no-startup-id /opt/NormCap-0.6.0-x86_64.AppImage
 exec feh --bg-scale ~/Pictures/wallpapers/4481890.jpg
 exec --no-startup-id gnome-keyring-daemon --start --components=secrets
 exec --no-startup-id udiskie --tray
+exec_always --no-startup-id xinput set-prop 18 344 90
 
 # Volume controls with i3status refresh
 set $refresh_i3status killall -SIGUSR1 i3status
