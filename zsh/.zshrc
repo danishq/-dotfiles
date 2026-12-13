@@ -129,22 +129,6 @@ alias mongosh='docker exec -it mongodb-local mongosh -u admin -p admin --authent
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-#__conda_setup="$('/home/dqure/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-#if [ $? -eq 0 ]; then
-#    eval "$__conda_setup"
-#else
-#    if [ -f "/home/dqure/miniconda3/etc/profile.d/conda.sh" ]; then
-#        . "/home/dqure/miniconda3/etc/profile.d/conda.sh"
-#    else
-#        export PATH="/home/dqure/miniconda3/bin:$PATH"
-#    fi
-#fi
-#unset __conda_setup
-# <<< conda initialize <<<
-
-
 # opencode
 export PATH=/home/danish/.opencode/bin:$PATH
 export PATH=$PATH:/usr/sbin
@@ -169,3 +153,33 @@ export NVM_DIR="$HOME/.nvm"
 
 # opencode
 export PATH=/home/dqure/.opencode/bin:$PATH
+# Added by Antigravity CLI installer
+export PATH="/home/danish/.local/bin:$PATH"
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/danish/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/danish/miniforge3/etc/profile.d/conda.sh" ]; then
+        . "/home/danish/miniforge3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/danish/miniforge3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+# >>> mamba initialize >>>
+# !! Contents within this block are managed by 'mamba shell init' !!
+export MAMBA_EXE='/home/danish/miniforge3/bin/mamba';
+export MAMBA_ROOT_PREFIX='/home/danish/miniforge3';
+__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__mamba_setup"
+else
+    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+fi
+unset __mamba_setup
+# <<< mamba initialize <<<

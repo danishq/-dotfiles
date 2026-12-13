@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+BASE_URL="${ADFIPR_URL:-http://localhost:8080}"
+# Birthday enrollment is date-based; once/day is enough in prod.
+# Use a short interval only for local testing.
+INTERVAL="${ADFIPR_BIRTHDAY_CRON_INTERVAL:-60}"
+CRON_PATH="/api/v1/automation/schedules"
+CRON_LOGIN="${CRON_LOGIN:-cron-login}"
+
+if ! command -v "$CRON_LOGIN" >/dev/null 2>&1; then
+  echo "cron-birthday: ${CRON_LOGIN} not found in PATH" >&2
+  exit 1
+fi
+
+login_and_get_token() {
+  "$CRON_LOGIN"
+}
+
+TOKEN="$(login_and_get_token)" || exit 1
+echo "Logged in. Hitting ${BASE_URL}${CRON_PATH} every ${INTERVAL}s (Ctrl+C to stop)"
+
+while true; do
+  ts="$(date '+%Y-%m-%d %H:%M:%S')"
+  code="$(curl -sS -o /dev/null -w "%{http_code}" -X PATCH \
+    "${BASE_URL}${CRON_PATH}" \
+    -H "Authorization: ${TOKEN}")"
+
+  case "$code" in
+  200) echo "[$ts] OK" ;;
+  401)
+    echo "[$ts] Token expired — re-logging in..."
+    TOKEN="$(login_and_get_token)" || exit 1
+    ;;
+  *)
+    echo "[$ts] FAILED (HTTP ${code})" >&2
+    ;;
+  esac
+
+  sleep "$INTERVAL"
+done
