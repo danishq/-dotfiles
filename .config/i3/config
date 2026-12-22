@@ -2,7 +2,7 @@
 set $mod Mod4
 
 # Font for i3 and i3bar
-font pango:VictorMono Nerd Font 14 
+font pango:VictorMono Nerd Font 10 
 
 # Autostart applications
 #exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
