@@ -21,7 +21,7 @@ exec --no-startup-id xset s noblank
 exec --no-startup-id feh --bg-fill ~/Pictures/WallPapers/JMpLIY3-mandelbrot-wallpaper.png
 exec --no-startup-id gnome-keyring-daemon --start --components=secrets
 exec --no-startup-id udiskie --tray
-exec --no-startup-id /usr/bin/cliptit
+exec --no-startup-id /usr/bin/clipit
 exec --no-startup-id /usr/bin/ulauncher
 exec --no-startup-id /usr/bin/flameshot
 
@@ -201,7 +201,7 @@ set $wall2              #FF00FF
 bar {
     status_command i3blocks
     workspace_buttons yes
-    font pango:Michroma Bold 9
+    font pango:Michroma ExtraBold 10
     #font pango:Electrolize Bold 12
 
     position top
